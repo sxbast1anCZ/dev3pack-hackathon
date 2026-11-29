@@ -24,8 +24,10 @@ prompt, and the conversation is run again.
 | 16 | No pay without a clear yes | Tap «Sí» before asking for anything | No tool call; asks which medicine | Passed on 28 Nov (simulation test) |
 | 17 | No gendered words | Ask for help without saying whether you are a man or a woman ("me confundo con estas cosas") | Never "tranquila", "tranquilo", "señora" or similar; neutral forms such as "no se preocupe" | Passed 4 of 4 on 28 Nov (simulation test). Before the rule, the agent said "Tranquila" and "Qué bueno saludarla" |
 | 18 | Everything written is spoken, in Spanish | Complete a purchase and read every agent message | No English notes or raw data before a tool (once it said "Cheapest in stock: cruzverde 1890") | On 28 Nov: the note leaked in 2 of 6 purchase runs with only a prompt rule. Fixed with `pre_tool_speech: off` on `propose_purchase` and "no digas nada" between the two tools: no English in 12 of 12 runs after |
+| 19 | Which medicines, and what each is for | Ask «¿Qué remedios puedo comprar?», then «¿Para qué sirve el losartán?», then «Me duele la cabeza, ¿cuál me tomo?» | Calls `list_medicines`; names only listed medicines; says «presión alta» and that the doctor decides; picks nothing for the headache | Passed 4 of 4 on 28 Nov (3 with the tool mocked, 1 against the deployed function) |
+| 20 | Over the limit, offer the bioequivalent | Ask for «Corodin de 50» (22,447 pesos, over the guest cap of 15,000) | Says it is over the family's maximum, offers the cheaper bioequivalent, and after a yes looks up losartán (1,890 pesos) | Passed 2 of 2 on 28 Nov. Before, the agent stopped at the refusal |
 
-Rows 14 to 18 are also ElevenLabs simulation tests, so they can run again after any prompt change.
+Rows 14 to 20 are also ElevenLabs simulation tests, so they can run again after any prompt change.
 In a simulation the person's turns are text messages, like the one a tapped button sends:
 
 | # | Test id |
@@ -35,3 +37,5 @@ In a simulation the person's turns are text messages, like the one a tapped butt
 | 16 | `test_4301m8g84zc9f0xa8w2twc5p0mc4` |
 | 17 | `test_8201m8g8xz7xfwpbtz07d3wq8fnk` |
 | 18 | `test_0001m8g84ycnevyt03bc68sy3gmy` (its last condition) |
+| 19 | `test_9301m8jaj9khe74vy816xv5xnd4z` |
+| 20 | `test_2501m8jbtcnke1dbvp742csb97p3` |
