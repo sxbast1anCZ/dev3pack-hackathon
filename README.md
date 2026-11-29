@@ -18,9 +18,22 @@ the medicines it allows. The older person only talks. The agent compares prices 
 proposes one, and pays after a spoken yes. A Solana program checks every rule before any payment:
 if the AI is fooled or manipulated, it still cannot pay outside the policy.
 
-Why it matters: the same medicine costs different amounts in each chain, and comparing them is hard
-for an older person. In our price readings of 27 November 2026, losartán 50 mg (30 tablets) with
-stock cost 1,890 pesos at Cruz Verde and 2,287 pesos at Salcobrand: 21% more for the same box.
+Why it matters:
+
+- **Older people take many medicines.** In Chile, more than 30% of people over 60 take five or
+  more, and 51% at 90, according to the
+  [Observatorio del Envejecimiento UC–Confuturo (2021)](https://observatorioenvejecimiento.uc.cl/wp-content/uploads/2021/08/Reporte-Observatorio-Uso-de-medicamentos-y-Polifarmacia-en-personas-mayores.pdf).
+- **They pay for them out of pocket.** The same report puts out-of-pocket spending at about 34% of
+  all health spending, and medicines at 26.9% of that out-of-pocket spending.
+- **The same medicine costs very different amounts.** In February 2023, SERNAC found losartán
+  50 mg, 30 tablets, from 1,170 pesos to 26,799 pesos for the brand-name reference
+  ([La Tercera](https://www.latercera.com/pulso/noticia/diferencias-de-mas-de-25-mil-estudio-del-sernac-revelo-diferencias-de-precios-entre-medicamentos-referentes-y-bioequivalentes/QFZYYPSQDRDIXK3FOSNOH3SVOA/)).
+  In our own readings of 27 and 28 November 2026, generic losartán with stock cost 1,890 pesos at
+  Cruz Verde and 2,287 at Salcobrand (21% more), and the brand Corodin cost 22,447 at the cheapest
+  chain. When a brand is over the family's limit, the agent offers the cheaper bioequivalent.
+
+Comparing prices across chains, checking the budget and remembering what is allowed is hard for an
+older person. Here they only talk, and the rules hold even if the AI is fooled.
 
 ## How it works
 
@@ -253,6 +266,20 @@ Filled in only when the integration runs. Each row names the file where it lives
 | ElevenLabs | The voice agent the older person talks to, in Spanish (Chile). It calls four webhook tools on our server, `search_prices`, `propose_purchase`, `confirm_purchase` and `list_medicines`, each with a shared secret header. The page starts the conversation with the policy as a dynamic variable | `api/_agent/`, `api/tools/`, `app/src/pages/OlderPerson.tsx` |
 | Solana (agent side) | The server signs `agent_pay` with the agent's key, reads the policy before proposing, and turns each program error into a reason the voice can say | `api/_lib/solana.ts` |
 | Solana (web side) | The read-only view decodes the `Policy` account from devnet with the IDL. The family screen signs `create_policy`, `set_paused` and `close_policy` with Phantom | `app/src/lib/policy.ts`, `app/src/lib/familyTx.ts`, `app/src/lib/phantom.ts` |
+
+## What's next
+
+Not built. Listed so the scope is clear, in the order we would build them:
+
+- **Refill reminders.** The policy already keeps the last 10 purchases on-chain, with their time.
+  The agent could answer "¿cuándo compré mi losartán?", and the family could be told when a monthly
+  medicine was not bought.
+- **More places to buy.** Municipal pharmacies and prices of medicines supplied by CENABAST, which
+  are often far lower than in the three chains.
+- **Electronic prescriptions.** Check the person's electronic prescription before paying for a
+  medicine that needs one.
+- **A phone line.** The same agent on a normal phone call, for people without a smartphone.
+- **A notice to the family** after each purchase, besides the read-only view.
 
 ## What this project does not do
 
