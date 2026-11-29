@@ -27,6 +27,7 @@ Vercel:
 | `search_prices` | `tool_5301m8g05xh8e9aa1p2pb62r5wzp` |
 | `propose_purchase` | `tool_8501m8g05yf4fr6t8w3jsfcdndgm` |
 | `confirm_purchase` | `tool_8301m8g05z7cergstvvj1gkw74yq` |
+| `list_medicines` | `tool_5901m8ja7d2rfqaa523rby17y3s8` |
 
 `search_prices` and `propose_purchase` wait up to 20 seconds: a cold Vercel function that reads
 Supabase and Solana can take several seconds on its first call.

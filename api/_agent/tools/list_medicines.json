@@ -1,0 +1,28 @@
+{
+  "type": "webhook",
+  "name": "list_medicines",
+  "description": "Devuelve los remedios que la familia dejó en la lista, cada uno con una frase corta de para qué sirve, según el registro del ISP. Úsala cuando la persona pregunte qué remedios puede comprar o para qué sirve uno de ellos.",
+  "response_timeout_secs": 20,
+  "pre_tool_speech": "auto",
+  "api_schema": {
+    "url": "https://<DEPLOYMENT_HOST>/api/tools/list-medicines",
+    "method": "POST",
+    "request_headers": {
+      "x-agent-secret": {
+        "secret_id": "<SECRET_ID_OF_AGENT_TOOL_SECRET>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "policy"
+      ],
+      "properties": {
+        "policy": {
+          "type": "string",
+          "dynamic_variable": "policy"
+        }
+      }
+    }
+  }
+}
