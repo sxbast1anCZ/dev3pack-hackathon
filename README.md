@@ -70,6 +70,11 @@ sequenceDiagram
     V-->>W: The page shows the purchase and the explorer link
 ```
 
+At any moment the person can also ask which medicines are on the list and what each one is for.
+`list_medicines` answers with the medicines the family allowed, each with a short summary of its
+official indication at Chile's Instituto de Salud Pública, and the agent adds that the doctor
+decides. It gives no doses and never picks a medicine for a symptom.
+
 The server holds the agent's key, never the family's money: whatever the agent is told, the
 program refuses a payment outside the policy, and the server pays each quote at most once.
 
@@ -242,9 +247,10 @@ Filled in only when the integration runs. Each row names the file where it lives
 | Integration | What it does in the product | File |
 | --- | --- | --- |
 | Firecrawl | Reads the current price and stock of each catalog medicine on three pharmacy sites (Cruz Verde, Ahumada, Salcobrand) | `data/refresh-prices.mjs` |
+| Firecrawl | Read the official indication of each catalog medicine in its record at Chile's Instituto de Salud Pública (`registrosanitario.ispch.gob.cl`) on 28 November 2026. Each entry keeps its record number, its URL and the official text next to the short summary the agent says | `api/_lib/medicine-info.ts` |
 | Supabase | Stores the catalog and the latest reading of each price. The browser key can read them and cannot write | `data/refresh-prices.mjs` |
 | Supabase | The agent's server reads the catalog, prices and pharmacy addresses, and stores each quote. A quote is claimed in one conditional update, so it pays at most once | `api/_lib/catalog.ts`, `api/_lib/quotes.ts`, `api/_lib/pharmacies.ts` |
-| ElevenLabs | The voice agent the older person talks to, in Spanish (Chile). It calls three webhook tools on our server, `search_prices`, `propose_purchase` and `confirm_purchase`, each with a shared secret header. The page starts the conversation with the policy as a dynamic variable | `api/_agent/`, `api/tools/`, `app/src/pages/OlderPerson.tsx` |
+| ElevenLabs | The voice agent the older person talks to, in Spanish (Chile). It calls four webhook tools on our server, `search_prices`, `propose_purchase`, `confirm_purchase` and `list_medicines`, each with a shared secret header. The page starts the conversation with the policy as a dynamic variable | `api/_agent/`, `api/tools/`, `app/src/pages/OlderPerson.tsx` |
 | Solana (agent side) | The server signs `agent_pay` with the agent's key, reads the policy before proposing, and turns each program error into a reason the voice can say | `api/_lib/solana.ts` |
 | Solana (web side) | The read-only view decodes the `Policy` account from devnet with the IDL. The family screen signs `create_policy`, `set_paused` and `close_policy` with Phantom | `app/src/lib/policy.ts`, `app/src/lib/familyTx.ts`, `app/src/lib/phantom.ts` |
 

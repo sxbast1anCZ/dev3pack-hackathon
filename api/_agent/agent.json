@@ -11,7 +11,8 @@
   "tools": [
     "tools/search_prices.json",
     "tools/propose_purchase.json",
-    "tools/confirm_purchase.json"
+    "tools/confirm_purchase.json",
+    "tools/list_medicines.json"
   ],
   "dynamic_variable_placeholders": {
     "policy": "DsmKUXVLME1KcMyewKNuNhdcnMV9cU6w2sSdUDrPVRvB"

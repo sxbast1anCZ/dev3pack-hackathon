@@ -38,6 +38,23 @@ export type SearchPricesResponse =
     }
   | { ok: false; reason: 'PRODUCT_NOT_IN_CATALOG' }
 
+export interface ListMedicinesRequest {
+  policy: string
+}
+
+// One medicine the family allowed. `use` is a short spoken summary of its official indication
+// (api/_lib/medicine-info.ts), or null when there is none yet.
+export interface ListedMedicine {
+  id: string
+  name: string
+  requires_prescription: boolean
+  use: string | null
+}
+
+export type ListMedicinesResponse =
+  | { ok: true; medicines: ListedMedicine[] }
+  | { ok: false; reason: 'POLICY_NOT_FOUND' }
+
 // Error names of the program (docs/contracts.md, section 1). The voice agent turns each into a sentence.
 export type ProgramError =
   | 'Paused'
