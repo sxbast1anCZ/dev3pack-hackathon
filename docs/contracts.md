@@ -186,6 +186,36 @@ Refusals: `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_ALREADY_USED`, or a program
 The backend signs `agent_pay` with the agent key. A quote is marked used before the transaction is
 sent, so it can never pay twice.
 
+### `list_medicines`
+
+`POST /api/tools/list-medicines`
+
+```json
+{ "policy": "<base58>" }
+```
+
+```json
+{
+  "ok": true,
+  "medicines": [
+    {
+      "id": "losartan-50mg-30",
+      "name": "Losartán 50 mg, 30 comprimidos",
+      "requires_prescription": true,
+      "use": "Se usa para tratar la presión alta."
+    }
+  ]
+}
+```
+
+No account at that address: `{ "ok": false, "reason": "POLICY_NOT_FOUND" }`.
+
+It lists the catalog medicines whose hash is in the policy, sorted by name. `use` is a short spoken
+summary of the medicine's indication in its record at Chile's Instituto de Salud Pública
+(`registrosanitario.ispch.gob.cl`), without doses, or `null` when there is none. It reads nothing
+from the network but the policy: the summaries live in `api/_lib/medicine-info.ts`, each with its
+ISP record number and the official text.
+
 ### Quote hash
 
 `sha256` of `"<quote_id>|<product_id>|<pharmacy>|<price>|<read_at in ISO 8601 UTC>"`.
