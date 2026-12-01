@@ -147,7 +147,7 @@ Guest mode is at `/invitado` and uses `VITE_GUEST_POLICY`.
 
 ### The voice agent's tools
 
-The three tools are Vercel functions in `api/tools/`. The agent's prompt and tool definitions are
+The four tools are Vercel functions in `api/tools/`. The agent's prompt and tool definitions are
 in `api/_agent/` (setup steps in [`api/_agent/README.md`](api/_agent/README.md)). To run the
 same handlers from your machine, against Supabase and devnet, without Vercel or ElevenLabs:
 

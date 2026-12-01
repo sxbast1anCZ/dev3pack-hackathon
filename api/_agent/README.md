@@ -18,7 +18,7 @@ Placeholders in the tool files:
 ## Create or update the agent
 
 The agent is published as `agent_2601m8fzhxyvfhqtp07wg45hsgkr` (the web app's `VITE_ELEVENLABS_AGENT_ID`).
-Its three tools call `https://dev3pack-hackathon.vercel.app/api/tools/…` with the workspace secret
+Its four tools call `https://dev3pack-hackathon.vercel.app/api/tools/…` with the workspace secret
 `AGENT_TOOL_SECRET_V3` (id `SyHk4tErp7USTlEGgMz3`), whose value equals `AGENT_TOOL_SECRET` on
 Vercel:
 
@@ -37,7 +37,7 @@ Supabase and Solana can take several seconds on its first call.
    `POST /v1/convai/secrets`). Note its `secret_id`. Copy only the value: no quotes, no name, and no
    line break at the end. A value pasted with a line break made every tool call fail in a few
    milliseconds with "Failed to make the request"; a different value gets a 401. The dashboard
-   cannot edit a stored value, so to change it, store a new secret and point the three tools at
+   cannot edit a stored value, so to change it, store a new secret and point the four tools at
    its id.
 2. Create each tool from its file, with the placeholders filled in (dashboard: Agents, Tools; or
    `POST /v1/convai/tools` with `{ "tool_config": <file> }`).
